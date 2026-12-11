@@ -2,147 +2,571 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KI-Assistent zur Facharbeit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facharbeit: Schädigt Online-Piraterie Netflix? – Deniz Kilicsoy</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --user-bubble: #0284c7;
-      --bot-bubble: #334155;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; }
-    header { padding: 16px 20px; background: var(--card); border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 1.1rem; font-weight: 600; }
-    header span { font-size: 0.8rem; color: var(--accent); background: rgba(56,189,248,0.12); padding: 4px 10px; border-radius: 999px; }
-    #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .msg { max-width: 82%; padding: 12px 16px; border-radius: 16px; line-height: 1.5; font-size: 0.98rem; white-space: pre-wrap; }
-    .bot { background: var(--bot-bubble); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .user { background: var(--user-bubble); align-self: flex-end; border-bottom-right-radius: 4px; }
-    .suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
-    .chip { background: var(--card); border: 1px solid #475569; color: var(--text); padding: 8px 12px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
-    .chip:active { background: var(--accent); color: #0f172a; }
-    form { display: flex; gap: 10px; padding: 14px 20px; background: var(--card); border-top: 1px solid #334155; }
-    input { flex: 1; background: var(--bg); border: 1px solid #475569; color: var(--text); padding: 12px 16px; border-radius: 12px; font-size: 1rem; outline: none; }
-    input:focus { border-color: var(--accent); }
-    button[type="submit"] { background: var(--accent); color: #0f172a; border: none; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 0.98rem; cursor: pointer; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      line-height: 1.22;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .meta-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: #e2e8f0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .placeholder {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+
+    /* Statischer Fragenfinder / FAQ */
+    .finder-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .chip:hover,
+    .chip.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    details.faq-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    details.faq-item[hidden] {
+      display: none;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item .faq-answer {
+      margin-top: 10px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-style: italic;
+      display: none;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media print {
+      header, .finder-box .chips, .search-input {
+        display: none;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .card, .hero, .finder-box, details.faq-item {
+        background: #fff;
+        color: #000;
+        border-color: #ccc;
+      }
+      details.faq-item {
+        display: block !important;
+      }
+      details.faq-item[open] .faq-answer,
+      details.faq-item .faq-answer {
+        display: block;
+      }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">Facharbeit – Online-Piraterie &amp; Netflix</a>
+      <nav class="nav-links" aria-label="Abschnitte">
+        <a href="#fragenfinder">Fragen &amp; Antworten</a>
+        <a href="#grundlagen">Grundlagen &amp; Modelle</a>
+        <a href="#effekte">Wirkmechanismen</a>
+        <a href="#netflix">Netflix &amp; Strategien</a>
+        <a href="#fazit">Fazit &amp; Quellen</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <h1>Facharbeit: Online-Piraterie &amp; Streaming</h1>
-  <span>Seminarabend-Station</span>
-</header>
+  <main class="container" id="top">
+    <section class="hero" aria-labelledby="main-title">
+      <span class="badge">Statische Informationsseite · Ohne KI-Abhängigkeit</span>
+      <h1 id="main-title">Der Einfluss illegaler Streamingseiten auf legale Streaming-Anbieter – Schädigt Online-Piraterie Netflix?</h1>
+      <p class="subtitle">
+        Kompakte und strukturierte Darstellung der zentralen Fragestellungen, Begriffe, ökonomischen Zusammenhänge und Ergebnisse der Facharbeit.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Verfasser</span>
+          Deniz Kilicsoy
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Schule</span>
+          Gymnasium Alfeld
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Leitfrage</span>
+          Schädigt Online-Piraterie Netflix?
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Status</span>
+          Vollständig statisch (offline- &amp; ausfallsicher)
+        </div>
+      </div>
+    </section>
 
-<div id="chat">
-  <div class="msg bot">Hallo! Ich bin der digitale Assistent zu dieser Facharbeit. Stell mir eine Frage zum Thema Online-Piraterie und Streaming-Plattformen oder tippe unten auf eine Beispielfrage.</div>
-</div>
+    <!-- 1. INTERAKTIVER STATISCHER FRAGENFINDER / FAQ -->
+    <section id="fragenfinder" aria-labelledby="faq-title">
+      <h2 id="faq-title">Schnelle Antworten auf häufige Fragen</h2>
+      <div class="finder-box">
+        <p class="subtitle" style="margin-bottom: 12px;">
+          Gib ein Stichwort ein (z.&nbsp;B. <em>SVOD</em>, <em>Sampling</em>, <em>Netflix</em>, <em>Fazit</em>, <em>Recht</em>) oder klicke auf eine Frage:
+        </p>
 
-<div class="suggestions" id="suggestions">
-  <button class="chip" type="button">Worum geht es in der Facharbeit?</button>
-  <button class="chip" type="button">Warum nimmt Piraterie wieder zu?</button>
-  <button class="chip" type="button">Wie reagieren Netflix &amp; Co.?</button>
-  <button class="chip" type="button">Was ist das Fazit der Arbeit?</button>
-</div>
+        <input
+          type="search"
+          id="faqSearch"
+          class="search-input"
+          placeholder="Nach Begriff oder Frage filtern..."
+          aria-label="Fragen und Antworten durchsuchen"
+        />
 
-<form id="form">
-  <input id="input" type="text" placeholder="Frage zur Facharbeit eingeben..." autocomplete="off" />
-  <button type="submit">Senden</button>
-</form>
+        <div class="chips" role="group" aria-label="Schnellfilter">
+          <button type="button" class="chip active" data-filter="">Alle Fragen</button>
+          <button type="button" class="chip" data-filter="svod tvod">SVOD vs. TVOD</button>
+          <button type="button" class="chip" data-filter="sampling">Sampling-Effekt</button>
+          <button type="button" class="chip" data-filter="substitution">Substitutionseffekt</button>
+          <button type="button" class="chip" data-filter="netflix">Schädigt es Netflix?</button>
+          <button type="button" class="chip" data-filter="fazit">Fazit</button>
+        </div>
 
-<script>
-  // =========================================================================
-  // HIER DEINE FACHARBEIT EINFÜGEN (einfach Titel, Keywords und Text anpassen)
-  // =========================================================================
-  const WISSENSBASIS = [
-    {
-      titel: "Thema & Leitfrage",
-      keywords: ["worum", "thema", "leitfrage", "inhalt", "überblick", "einleitung", "ziel"],
-      antwort: "In dieser Facharbeit wird untersucht, welche wirtschaftlichen und strategischen Auswirkungen Online-Piraterie auf legale Streaming-Plattformen wie Netflix hat – und warum illegale Angebote trotz legaler Alternativen wieder attraktiver werden."
-    },
-    {
-      titel: "Ursachen für das Comeback von Piraterie",
-      keywords: ["warum", "zunahme", "ursache", "grund", "gründe", "teuer", "preis", "fragmentierung", "abo"],
-      antwort: "Ein zentraler Faktor ist die zunehmende Marktfragmentierung: Inhalte verteilen sich auf immer mehr kostenpflichtige Dienste (Netflix, Disney+, Prime Video usw.). Steigende Abo-Preise, Werbe-Tarife und das Vorgehen gegen Account-Sharing führen dazu, dass Nutzer wieder auf illegale Streams ausweichen."
-    },
-    {
-      titel: "Reaktionen von Streaming-Anbietern",
-      keywords: ["reaktion", "netflix", "plattform", "strategie", "gegenmaßnahmen", "account", "sharing", "werbung"],
-      antwort: "Streaming-Dienste reagieren mit einer Mischung aus strengeren technischen/vertraglichen Maßnahmen (z. B. Einschränkung von Account-Sharing, Geoblocking-Sperren) und neuen Preismodellen wie günstigeren, werbefinanzierten Abos, um abwandernde Nutzer im legalen Ökosystem zu halten."
-    },
-    {
-      titel: "Wirtschaftliche Folgen",
-      keywords: ["wirtschaft", "kosten", "umsatz", "verlust", "folgen", "schaden", "zahlen"],
-      antwort: "Durch unlizenzierte Streams entgehen Rechteinhabern und Plattformen direkte Abo- und Lizenzeinnahmen. Gleichzeitig steigen die Ausgaben für Kopierschutz (DRM) und Rechtsdurchsetzung, während die Produktionskosten für exklusive Inhalte hoch bleiben."
-    },
-    {
-      titel: "Fazit der Facharbeit",
-      keywords: ["fazit", "ergebnis", "zusammenfassung", "schluss", "lösung", "zukunft"],
-      antwort: "Fazit: Rein technische Sperren reichen nicht aus, um Online-Piraterie dauerhaft einzudämmen. Entscheidend ist, dass legale Streaming-Angebote preislich fair, nutzerfreundlich und ohne extreme Zersplitterung bleiben – denn Piraterie ist oft ein Service- und Preisproblem."
-    }
-  ];
+        <div id="faqList">
+          <details class="faq-item" data-keywords="leitfrage netflix schädigt einfluss piraterie">
+            <summary>Schädigt Online-Piraterie Netflix pauschal?</summary>
+            <div class="faq-answer">
+              Nicht pauschal in jedem Einzelfall, aber insgesamt entsteht durch illegale Streamingangebote ein wirtschaftlicher Druck bzw. potenzieller Umsatzverlust – zugleich gibt es gegenläufige Effekte wie Bekanntheit oder Testnutzung. Entscheidend ist, ob Nutzer legale Angebote ersetzen oder aus anderen Gründen (z.&nbsp;B. Fragmentierung, Preis, Verfügbarkeit) auf illegale Quellen ausweichen.
+              <span class="placeholder">[Platzhalter – genaue Gewichtung aus deinem Fazit ergänzen]</span>
+            </div>
+          </details>
 
-  const chat = document.getElementById("chat");
-  const form = document.getElementById("form");
-  const input = document.getElementById("input");
+          <details class="faq-item" data-keywords="svod tvod avod geschäftsmodelle abo leihe werbung">
+            <summary>Was bedeutet SVOD vs. TVOD (und AVOD)?</summary>
+            <div class="faq-answer">
+              <strong>SVOD (Subscription Video on Demand):</strong> Abonnement-Modell mit laufender Zahlung (z.&nbsp;B. monatlich) für Zugriff auf einen Katalog – typisch für Netflix.<br />
+              <strong>TVOD (Transactional Video on Demand):</strong> Einzelabruf bzw. Leihe oder Kauf einzelner Titel gegen einmalige Gebühr.<br />
+              <strong>AVOD (Advertising-based Video on Demand):</strong> Finanzierung über Werbung (kostenlos oder vergünstigt mit Werbeunterbrechungen).
+            </div>
+          </details>
 
-  function addMessage(text, sender) {
-    const div = document.createElement("div");
-    div.className = "msg " + sender;
-    div.textContent = text;
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-  }
+          <details class="faq-item" data-keywords="sampling effekt werbung bekanntheit testen">
+            <summary>Was ist der Sampling-Effekt?</summary>
+            <div class="faq-answer">
+              Unter dem Sampling-Effekt versteht man, dass Nutzer einen Inhalt zunächst unentgeltlich (hier über illegale Quellen) „ausprobieren“ oder kennenlernen und dadurch gegebenenfalls später legal bezahlen, empfehlen oder ein Abo abschließen – insbesondere bei Inhalten mit hoher Unsicherheit über die Qualität vor dem Konsum.
+              <span class="placeholder">[Platzhalter – Einschränkungen/Studienbezug aus deiner Arbeit ergänzen]</span>
+            </div>
+          </details>
 
-  function findAnswer(question) {
-    const q = question.toLowerCase();
-    let bestMatch = null;
-    let highestScore = 0;
+          <details class="faq-item" data-keywords="substitutionseffekt verdrängung umsatzverlust kaufkraft">
+            <summary>Was ist der Substitutionseffekt bei illegalem Streaming?</summary>
+            <div class="faq-answer">
+              Der Substitutionseffekt beschreibt, dass ein kostenloser illegaler Stream einen legalen Konsum (Abo, Ticket, Leihe oder Kauf) <em>ersetzt</em>, den der Nutzer sonst legal getätigt hätte. Dadurch gehen dem legalen Anbieter direkt Einnahmen verloren.
+            </div>
+          </details>
 
-    for (const item of WISSENSBASIS) {
-      let score = 0;
-      for (const kw of item.keywords) {
-        if (q.includes(kw)) score += 2;
+          <details class="faq-item" data-keywords="warum nutzen leute piraterie ursachen gründe fragmentierung preis">
+            <summary>Warum nutzen Menschen illegale Streamingseiten?</summary>
+            <div class="faq-answer">
+              In der Fachliteratur und Medienökonomie werden typischerweise mehrere Gründe genannt: Kosten bzw. Preissteigerungen, Fragmentierung der Rechte über viele verschiedene Plattformen, regionale Sperren / zeitversetzte Releases, Bequemlichkeit sowie fehlende Zahlungsbereitschaft.
+              <span class="placeholder">[Platzhalter – konkrete Zahlen/Studien aus deiner Arbeit ergänzen]</span>
+            </div>
+          </details>
+
+          <details class="faq-item" data-keywords="netflix strategie preis werbung drm account sharing">
+            <summary>Wie reagiert Netflix auf Konkurrenz, Kostendruck und Piraterie?</summary>
+            <div class="faq-answer">
+              Legale Anbieter wie Netflix setzen unter anderem auf ein breites und eigenes Content-Angebot (Originals), günstigere werbefinanzierte Tarife, Maßnahmen gegen Account-Sharing, technische Schutzmechanismen (DRM) sowie eine möglichst einfache und verfügbare Nutzererfahrung.
+              <span class="placeholder">[Platzhalter – konkrete Maßnahmen und Entwicklungen aus deiner Arbeit ergänzen]</span>
+            </div>
+          </details>
+
+          <details class="faq-item" data-keywords="grenzen methodik studien kausalität dunkelziffer">
+            <summary>Welche methodischen Grenzen hat die Erforschung von Online-Piraterie?</summary>
+            <div class="faq-answer">
+              Da illegale Nutzung im Verborgenen stattfindet, gibt es eine Dunkelziffer. Zudem ist schwer zu messen, ob ein illegaler Stream tatsächlich einem entgangenen legalen Kauf/Abo entspricht (kontrafaktischer Konsum) oder ob der Nutzer den Titel legal gar nicht erworben hätte.
+            </div>
+          </details>
+
+          <details class="faq-item" data-keywords="fazit ergebnis zusammenfassung">
+            <summary>Was ist das zentrale Fazit der Facharbeit?</summary>
+            <div class="faq-answer">
+              Online-Piraterie wirkt nicht eindimensional, sondern durch ein Zusammenspiel aus Verdrängung, Marktbedingungen und Nutzerverhalten. Für legale Anbieter wie Netflix sind neben Rechtsdurchsetzung vor allem Preisgestaltung, Angebotsbreite, Verfügbarkeit und Nutzerkomfort entscheidend.
+              <span class="placeholder">[Platzhalter – dein exaktes Schlussfazit aus der Arbeit ergänzen]</span>
+            </div>
+          </details>
+        </div>
+
+        <p id="noFaqMatch" class="empty-msg">
+          Zu diesem Suchbegriff gibt es keinen direkten FAQ-Eintrag. Schau gern in den Abschnitten unten nach oder setze den Filter zurück.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. GRUNDLAGEN & GESCHÄFTSMODELLE -->
+    <section id="grundlagen" aria-labelledby="grundlagen-title">
+      <h2 id="grundlagen-title">Grundlagen, Begriffe &amp; Geschäftsmodelle</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Was ist Online-Piraterie im Streaming-Kontext?</h3>
+          <p>
+            Darunter versteht man den unberechtigten Zugriff auf urheberrechtlich geschützte Filme, Serien oder Shows über illegale Streaming-Portale, Streams oder Downloads ohne Lizenzierung durch die Rechteinhaber.
+          </p>
+          <ul>
+            <li><strong>Rechtlicher Rahmen:</strong> Urheberrechtsschutz und Lizenzverträge (z.&nbsp;B. territoriale Lizenzen). <span class="placeholder">[Platzhalter – ggf. §/Rechtsbezug ergänzen]</span></li>
+            <li><strong>Technische Formen:</strong> illegale Streams, Hosters, unlizenzierte Portale.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Streaming-Geschäftsmodelle im Vergleich</h3>
+          <ul>
+            <li><strong>SVOD (Subscription):</strong> Fester Preis für laufenden Zugang zum Katalog (z.&nbsp;B. klassisches Netflix-Abo).</li>
+            <li><strong>TVOD (Transactional):</strong> Einzelne Filme/Folgen leihen oder kaufen.</li>
+            <li><strong>AVOD / Hybrid:</strong> Finanzierung über Werbeeinnahmen (teils kombiniert mit günstigeren Abostufen).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÖKONOMISCHE WIRKMECHANISMEN -->
+    <section id="effekte" aria-labelledby="effekte-title">
+      <h2 id="effekte-title">Ökonomische Wirkmechanismen</h2>
+      <div class="card">
+        <h3>Spannungsfeld zwischen Schaden und Nebeneffekten</h3>
+        <ul>
+          <li><strong>Substitutionseffekt:</strong> Direkte Verdrängung legaler Nachfrage durch kostenlose illegale Alternativen.</li>
+          <li><strong>Sampling-Effekt:</strong> Kennenlernen/Testen von Inhalten ohne Vorab-Kosten mit möglicher späterer Zahlungsbereitschaft.</li>
+          <li><strong>Markt- &amp; Angebotsfaktoren:</strong> Preise, Rechte-Zersplitterung (viele Abos nötig), Verfügbarkeit und Komfort beeinflussen, ob Nutzer legale Wege wählen.</li>
+          <li><strong>Messproblem:</strong> Nicht jeder illegale Aufruf ist automatisch ein 1:1-Umsatzausfall – dennoch bleibt ein spürbares Risiko für Rechteinhaber und Anbieter. <span class="placeholder">[Platzhalter – zentrale Studien/Befunde einfügen]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. NETFLIX IM FOKUS -->
+    <section id="netflix" aria-labelledby="netflix-title">
+      <h2 id="netflix-title">Einordnung für Netflix</h2>
+      <div class="card">
+        <h3>Warum Netflix besonders interessant zu untersuchen ist</h3>
+        <p>
+          Netflix gehört zu den größten SVOD-Anbietern weltweit und vereint globale Reichweite mit eigener Produktion (Netflix Originals) sowie Lizenzinhalten. Damit lässt sich untersuchen, wie ein marktführender Streamingdienst mit illegaler Konkurrenz, Kostenstrukturen und Nutzererwartungen umgeht.
+        </p>
+        <ul>
+          <li><strong>Stärken legaler Angebote:</strong> Bequemlichkeit, hohe Bild-/Tonqualität, keine Malware/Werbefallen, Personalisierung, exklusive Inhalte.</li>
+          <li><strong>Herausforderungen:</strong> Abokosten im Haushaltsbudget, Konkurrenz durch andere Dienste, wechselnde Lizenzen. <span class="placeholder">[Platzhalter – konkrete Zahlen/Beispiele aus deiner Arbeit ergänzen]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. FAZIT & QUELLENÜBERSICHT -->
+    <section id="fazit" aria-labelledby="fazit-title">
+      <h2 id="fazit-title">Fazit &amp; Quellenhinweis</h2>
+      <div class="card">
+        <h3>Kernaussage</h3>
+        <p>
+          Ob und in welchem Ausmaß Online-Piraterie Netflix schädigt, hängt von ökonomischen Effekten und dem konkreten Nutzerverhalten ab. Eine Kombination aus attraktivem, fairem Angebot, klarer Verfügbarkeit und rechtlichen/technischen Maßnahmen gilt als zentral.
+          <span class="placeholder">[Platzhalter – ausführliches Fazit aus deiner Facharbeit einsetzen]</span>
+        </p>
+        <h3>Literatur &amp; Belege</h3>
+        <p class="subtitle" style="margin-bottom: 0;">
+          <span class="placeholder">[Platzhalter – hier deine wichtigsten Quellen/Studien aus dem Literaturverzeichnis aufführen]</span>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Facharbeit · Deniz Kilicsoy · Gymnasium Alfeld</span>
+      <span>Statische Version ohne externe API</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("faqSearch");
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const items = Array.from(document.querySelectorAll(".faq-item"));
+      const emptyMsg = document.getElementById("noFaqMatch");
+
+      let activeChipFilter = "";
+
+      function applyFilter() {
+        const query = (searchInput.value || "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const keywords = (item.getAttribute("data-keywords") || "").toLowerCase();
+
+          const matchesChip =
+            !activeChipFilter ||
+            text.includes(activeChipFilter) ||
+            keywords.includes(activeChipFilter);
+
+          const matchesSearch =
+            !query ||
+            text.includes(query) ||
+            keywords.includes(query);
+
+          const show = matchesChip && matchesSearch;
+          item.hidden = !show;
+          if (show) {
+            visibleCount++;
+            if (query) {
+              item.open = true;
+            }
+          }
+        });
+
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
       }
-      const words = q.split(/\W+/).filter(w => w.length > 3);
-      for (const w of words) {
-        if (item.antwort.toLowerCase().includes(w)) score += 1;
-      }
-      if (score > highestScore) {
-        highestScore = score;
-        bestMatch = item;
-      }
-    }
 
-    if (bestMatch && highestScore >= 2) {
-      return `📌 ${bestMatch.titel}\n\n${bestMatch.antwort}`;
-    }
-    return "Dazu habe ich keinen direkten Abschnitt gefunden. Frag gerne nach dem Thema, den Ursachen für Piraterie, den Reaktionen von Netflix & Co., den wirtschaftlichen Folgen oder dem Fazit der Arbeit.";
-  }
+      searchInput.addEventListener("input", applyFilter);
 
-  function handleQuery(text) {
-    const clean = text.trim();
-    if (!clean) return;
-    addMessage(clean, "user");
-    input.value = "";
-    setTimeout(() => {
-      addMessage(findAnswer(clean), "bot");
-    }, 250);
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    handleQuery(input.value);
-  });
-
-  document.querySelectorAll(".chip").forEach(btn => {
-    btn.addEventListener("click", () => handleQuery(btn.textContent));
-  });
-</script>
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeChipFilter = chip.getAttribute("data-filter") || "";
+          applyFilter();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
